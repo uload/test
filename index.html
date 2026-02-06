@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stitch — Design with AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#logo-grad)"/>
+          <path d="M8 10h4v8H8zM14 8h4v12h-4zM20 12h-0v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#4285F4"/>
+              <stop offset="0.5" stop-color="#A142F4"/>
+              <stop offset="1" stop-color="#F4B400"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Stitch</span>
+        <span class="labs-badge">Labs</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#export">Export</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-text">Sign in</a>
+        <a href="#hero" class="btn btn-primary">Try Stitch</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#export">Export</a>
+    <a href="#" class="btn btn-primary" style="margin-top: 8px; text-align: center;">Try Stitch</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1l1.5 4.5L14 7l-4.5 1.5L8 13l-1.5-4.5L2 7l4.5-1.5L8 1z" fill="url(#star-grad)"/>
+          <defs>
+            <linearGradient id="star-grad" x1="2" y1="1" x2="14" y2="13">
+              <stop stop-color="#4285F4"/>
+              <stop offset="1" stop-color="#A142F4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        Powered by Gemini
+      </div>
+      <h1 class="hero-title fade-up">
+        Design with <span class="gradient-text">AI</span>
+      </h1>
+      <p class="hero-subtitle fade-up">
+        Turn your ideas into beautiful UI designs and production-ready frontend code in minutes.
+        Describe what you want, and Stitch brings it to life.
+      </p>
+
+      <!-- Prompt Input -->
+      <div class="prompt-container fade-up">
+        <div class="prompt-box">
+          <div class="prompt-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6l2-6z" fill="url(#prompt-star)"/>
+              <defs>
+                <linearGradient id="prompt-star" x1="2" y1="2" x2="18" y2="18">
+                  <stop stop-color="#4285F4"/>
+                  <stop offset="0.5" stop-color="#A142F4"/>
+                  <stop offset="1" stop-color="#EA4335"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <input type="text" class="prompt-input" placeholder="Describe the UI you want to create..." id="promptInput">
+          <div class="prompt-actions">
+            <button class="prompt-upload" title="Upload image">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M15 11v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3M12 6l-3-3-3 3M9 3v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="prompt-submit" id="promptSubmit">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="prompt-suggestions">
+          <button class="suggestion-chip" data-prompt="A modern e-commerce homepage with hero section and product grid">E-commerce homepage</button>
+          <button class="suggestion-chip" data-prompt="A dashboard for analytics with charts and sidebar navigation">Analytics dashboard</button>
+          <button class="suggestion-chip" data-prompt="A mobile fitness app with workout tracking and progress charts">Fitness app</button>
+          <button class="suggestion-chip" data-prompt="A clean blog layout with featured posts and categories">Blog layout</button>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-selector fade-up">
+        <button class="mode-btn active" data-mode="standard">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M13 7A6 6 0 111 7a6 6 0 0112 0z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Standard
+        </button>
+        <button class="mode-btn" data-mode="experimental">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1l1.5 3.5L12 6l-3.5 1.5L7 11l-1.5-3.5L2 6l3.5-1.5L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Experimental
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating UI Cards -->
+    <div class="hero-showcase fade-up">
+      <div class="showcase-grid">
+        <div class="ui-card card-1">
+          <div class="ui-card-header">
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="ui-card-body">
+            <div class="ui-skeleton-circle"></div>
+            <div class="ui-skeleton" style="width:80%"></div>
+            <div class="ui-skeleton" style="width:60%"></div>
+            <div class="ui-skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="ui-card card-2">
+          <div class="ui-card-header">
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="ui-card-body">
+            <div class="ui-chart">
+              <div class="bar" style="height:40%"></div>
+              <div class="bar" style="height:70%"></div>
+              <div class="bar" style="height:55%"></div>
+              <div class="bar" style="height:85%"></div>
+              <div class="bar" style="height:45%"></div>
+              <div class="bar" style="height:65%"></div>
+            </div>
+            <div class="ui-skeleton" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="ui-card card-3">
+          <div class="ui-card-header">
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="ui-card-body">
+            <div class="ui-nav-skeleton">
+              <div class="ui-skeleton" style="width:100%; height:8px"></div>
+              <div class="ui-skeleton" style="width:70%; height:8px"></div>
+              <div class="ui-skeleton" style="width:85%; height:8px"></div>
+            </div>
+            <div class="ui-skeleton-img"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Everything you need to go<br>from idea to interface</h2>
+        <p class="section-subtitle">Stitch combines the power of Gemini with intuitive design tools to help you create beautiful UIs faster than ever.</p>
+      </div>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #E8F0FE, #D2E3FC)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Text to UI</h3>
+          <p class="feature-desc">Describe your interface in plain text and get a complete, styled UI design generated in seconds.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #FEF7E0, #FEEFC3)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="#F4B400" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="#F4B400" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Image to UI</h3>
+          <p class="feature-desc">Upload a sketch, wireframe, or screenshot and watch Stitch transform it into a polished digital interface.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #E8E0FE, #D7C4FB)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#A142F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Multiple Variants</h3>
+          <p class="feature-desc">Generate multiple design variations instantly and pick the one that best matches your vision.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #FCE8E6, #FADBD8)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Responsive Design</h3>
+          <p class="feature-desc">Designs are generated with responsiveness in mind, adapting to mobile, tablet, and desktop screens.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #E0F7E9, #C8E6C9)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v18M3 12h18" stroke="#34A853" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="9" stroke="#34A853" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Theme Customization</h3>
+          <p class="feature-desc">Toggle between light and dark themes, adjust color palettes, typography, and corner radius with ease.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div class="feature-card fade-up">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #E8F0FE, #C2D9FE)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="#4285F4" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Interactive Prototypes</h3>
+          <p class="feature-desc">Connect multiple screens into a working flow to validate navigation, structure, and basic behavior.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">How it works</span>
+        <h2 class="section-title">From idea to interface<br>in three steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card fade-up">
+          <div class="step-number">01</div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-describe">
+              <div class="typing-line">
+                <span class="typing-cursor"></span>
+                <span class="typing-text">A modern food delivery app...</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">Describe your idea</h3>
+          <p class="step-desc">Type a description of your UI or upload a sketch. Be as specific or as general as you like — Stitch adapts to your input.</p>
+        </div>
+        <div class="step-card fade-up">
+          <div class="step-number">02</div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-generate">
+              <div class="gen-spinner">
+                <div class="gen-ring"></div>
+                <svg class="gen-star" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6l2-6z" fill="#A142F4"/>
+                </svg>
+              </div>
+              <div class="gen-variants">
+                <div class="gen-variant"></div>
+                <div class="gen-variant active"></div>
+                <div class="gen-variant"></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">AI generates designs</h3>
+          <p class="step-desc">Gemini processes your input and creates multiple polished UI designs with proper layout, colors, and typography.</p>
+        </div>
+        <div class="step-card fade-up">
+          <div class="step-number">03</div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-export">
+              <div class="export-options">
+                <div class="export-opt">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 1v14M1 8h14" stroke="#A142F4" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  Figma
+                </div>
+                <div class="export-opt active">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M5 3l6 5-6 5" stroke="#4285F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Code
+                </div>
+              </div>
+              <div class="code-preview">
+                <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"hero"</span><span class="code-tag">&gt;</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">Export & iterate</h3>
+          <p class="step-desc">Export your designs to Figma for refinement or grab the clean HTML + Tailwind CSS code for your project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export Section -->
+  <section class="export-section" id="export">
+    <div class="container">
+      <div class="export-layout">
+        <div class="export-text fade-up">
+          <span class="section-tag">Export</span>
+          <h2 class="section-title">Seamless handoff to<br>your workflow</h2>
+          <p class="section-subtitle">Whether you work in Figma or prefer to go straight to code, Stitch has you covered with one-click exports.</p>
+          <div class="export-features">
+            <div class="export-feature">
+              <div class="export-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 1L1 6l9 5 9-5-9-5z" stroke="#A142F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 14l9 5 9-5" stroke="#A142F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 10l9 5 9-5" stroke="#A142F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Paste to Figma</h4>
+                <p>One-click export directly to Figma for design refinement and team collaboration.</p>
+              </div>
+            </div>
+            <div class="export-feature">
+              <div class="export-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M7 7l-4 3 4 3M13 7l4 3-4 3M11 4l-2 12" stroke="#4285F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Frontend Code</h4>
+                <p>Get clean HTML + Tailwind CSS or JSX code that's ready for your project.</p>
+              </div>
+            </div>
+            <div class="export-feature">
+              <div class="export-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <rect x="2" y="3" width="16" height="14" rx="2" stroke="#34A853" stroke-width="1.5"/>
+                  <path d="M2 7h16" stroke="#34A853" stroke-width="1.5"/>
+                  <path d="M6 3v4" stroke="#34A853" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M14 3v4" stroke="#34A853" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Prototypes</h4>
+                <p>Connect screens into interactive flows to validate UX before building.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="export-visual fade-up">
+          <div class="code-window">
+            <div class="code-window-header">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="code-tab">index.html</div>
+            </div>
+            <div class="code-window-body">
+              <pre><code><span class="ln">1</span>  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"flex min-h-screen"</span><span class="code-tag">&gt;</span>
+<span class="ln">2</span>    <span class="code-tag">&lt;nav</span> <span class="code-attr">class</span>=<span class="code-str">"w-64 bg-white"</span><span class="code-tag">&gt;</span>
+<span class="ln">3</span>      <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"p-6"</span><span class="code-tag">&gt;</span>
+<span class="ln">4</span>        <span class="code-tag">&lt;h1</span> <span class="code-attr">class</span>=<span class="code-str">"text-xl font-bold"</span><span class="code-tag">&gt;</span>
+<span class="ln">5</span>          Dashboard
+<span class="ln">6</span>        <span class="code-tag">&lt;/h1&gt;</span>
+<span class="ln">7</span>      <span class="code-tag">&lt;/div&gt;</span>
+<span class="ln">8</span>    <span class="code-tag">&lt;/nav&gt;</span>
+<span class="ln">9</span>    <span class="code-tag">&lt;main</span> <span class="code-attr">class</span>=<span class="code-str">"flex-1 p-8"</span><span class="code-tag">&gt;</span>
+<span class="ln">10</span>     <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"grid gap-6"</span><span class="code-tag">&gt;</span>
+<span class="ln">11</span>       <span class="code-comment">&lt;!-- Cards --&gt;</span>
+<span class="ln">12</span>     <span class="code-tag">&lt;/div&gt;</span>
+<span class="ln">13</span>   <span class="code-tag">&lt;/main&gt;</span>
+<span class="ln">14</span> <span class="code-tag">&lt;/div&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <div class="cta-bg">
+          <div class="gradient-orb orb-cta-1"></div>
+          <div class="gradient-orb orb-cta-2"></div>
+        </div>
+        <h2 class="cta-title">Ready to design with AI?</h2>
+        <p class="cta-subtitle">Start creating beautiful interfaces in minutes. Free to use with your Google account.</p>
+        <div class="cta-actions">
+          <a href="#hero" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2l1.5 4.5L15 8l-4.5 1.5L9 14l-1.5-4.5L3 8l4.5-1.5L9 2z" fill="currentColor"/>
+            </svg>
+            Try Stitch — it's free
+          </a>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">Learn more</a>
+        </div>
+        <p class="cta-note">No installation required. Works right in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg class="logo-icon" width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#logo-grad-f)"/>
+              <path d="M8 10h4v8H8zM14 8h4v12h-4zM20 12h-0v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="logo-grad-f" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#4285F4"/>
+                  <stop offset="0.5" stop-color="#A142F4"/>
+                  <stop offset="1" stop-color="#F4B400"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="logo-text">Stitch</span>
+          </a>
+          <p class="footer-desc">An experiment from Google Labs.<br>Design UIs with the power of Gemini.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#export">Export</a>
+          <a href="#">Pricing</a>
+        </div>
+        <div class="footer-links-group">
+          <h4>Resources</h4>
+          <a href="#">Documentation</a>
+          <a href="#">Prompt Guide</a>
+          <a href="#">Tutorials</a>
+          <a href="#">Community</a>
+        </div>
+        <div class="footer-links-group">
+          <h4>Company</h4>
+          <a href="#">Google Labs</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Google. Stitch is an experiment from Google Labs.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M16 4.5a7 7 0 01-2 .55 3.5 3.5 0 001.5-1.93 7 7 0 01-2.2.84A3.5 3.5 0 007 7.5 9.9 9.9 0 012 4.8a3.5 3.5 0 001.08 4.67A3.5 3.5 0 011.5 9v.05a3.5 3.5 0 002.8 3.43 3.5 3.5 0 01-1.58.06 3.5 3.5 0 003.27 2.43A7 7 0 012 16.5a9.9 9.9 0 005.36 1.57c6.43 0 9.94-5.33 9.94-9.95v-.45A7 7 0 0018 5.5a7 7 0 01-2 .55z" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M9 1C4.58 1 1 4.58 1 9c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0017 9c0-4.42-3.58-8-8-8z" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
